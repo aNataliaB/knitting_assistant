@@ -46,7 +46,7 @@
       </form>
     </section>
 
-    <!-- GŁÓWNA APLIKACJA (PO ZALOGOWANIU) -->
+    <!-- Sekcje aplikacji-->
     <div id="appSection" style="display: none;">
       <nav class="tabs">
         <button type="button" class="tab-btn active" onclick="openTab('counter', this)">Pracownia</button>
@@ -58,7 +58,7 @@
         <button type="button" class="tab-btn" onclick="openTab('calendar', this)">Kalendarz</button>
       </nav>
 
-      <!-- ZAKŁADKA: ZARZĄDZANIE PROJEKTAMI -->
+      <!-- Zarządzanie projektami -->
       <main id="projects" class="tab-content">
         <details class="card collapsible-card" open>
           <summary class="section-summary"><span id="projectFormHeading">Dodaj nowy projekt</span><span
@@ -203,7 +203,7 @@
         </details>
       </main>
 
-      <!-- ZAKŁADKA: LICZENIE DLA WYBRANEGO PROJEKTU -->
+      <!-- Pracownia -->
       <main id="counter" class="tab-content active">
         <section class="card">
           <div class="section-body">
@@ -310,7 +310,7 @@
                   class="btn-small">0</button></div>
             </div>
 
-            <!-- Wiele nazwanych mini-liczników w projekcie -->
+            <!-- Wiele mini-liczników w projekcie -->
             <div class="extended-panel focus-hide">
               <h3>🔢 Dodatkowe mini-liczniki projektu</h3>
               <div class="inline-form">
@@ -321,7 +321,7 @@
               <div id="subcountersList" class="subcounters-grid"></div>
             </div>
 
-            <!-- Interaktywny podgląd schematu wzoru z ruchomą linijką -->
+            <!-- Podgląd schematu wzoru z ruchomą linijką -->
             <div class="extended-panel focus-hide">
               <h3>📐 Schemat wzoru z linijką rzędów</h3>
               <div class="inline-form">
@@ -380,7 +380,7 @@
         </details>
       </main>
 
-      <!-- ZAKŁADKA 2: NARZĘDZIA DZIEWIARSKIE -->
+      <!-- Narzędzia dziewiarskie -->
       <main id="tools" class="tab-content">
         <!-- 1. Kalkulator próbki -->
         <details class="card collapsible-card" open>
@@ -409,7 +409,6 @@
                 <input type="number" id="swatchRows" placeholder="np. 30">
               </div>
             </div>
-
             <hr>
 
             <div class="calc-grid">
@@ -540,7 +539,7 @@
           </div>
         </details>
 
-        <!-- 5. Generator pasków (Stripe Generator) -->
+        <!-- 5. Generator pasków -->
         <details class="card collapsible-card" open>
           <summary class="section-summary">
             <span>5. Generator Pasków (Stripe Generator)</span>
@@ -603,7 +602,7 @@
         </details>
       </main>
 
-      <!-- ZAKŁADKA 3: KATALOG WŁÓCZEK (STASH) -->
+      <!-- Zapas włóczki -->
       <main id="yarns" class="tab-content">
         <details class="card collapsible-card" id="yarnFormCard" open>
           <summary class="section-summary">
@@ -685,7 +684,7 @@
         </details>
       </main>
 
-      <!-- ZAKŁADKA 4: SŁOWNIK SKRÓTÓW I ROZMIARY DRUTÓW NA DOLE -->
+      <!-- Tabele skrótów -->
       <main id="glossary" class="tab-content">
         <details class="card collapsible-card" open>
           <summary class="section-summary">
@@ -863,7 +862,7 @@
         </section>
       </main>
 
-      <!-- ZAKŁADKA 5: USTAWIENIA -->
+      <!-- Ustawienia -->
       <main id="settings" class="tab-content">
         <details class="card collapsible-card" open>
           <summary class="section-summary">
@@ -964,7 +963,7 @@
     </div>
   </div>
 
-  <!-- LIGHTBOX DO POWIĘKSZANIA ZDJĘĆ -->
+  <!-- Powiększanie zdjęć -->
   <div id="imageLightbox" class="lightbox-overlay" style="display: none;" onclick="closeLightbox(event)">
     <div class="lightbox-content">
       <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Zamknij podgląd">✕</button>
@@ -973,10 +972,10 @@
     </div>
   </div>
 
-  <!-- ELEGANCKIE POWIADOMIENIA (TOASTY) -->
+  <!-- Eleganckie powiadomienia -->
   <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- MODAL POTWIERDZENIA (ZAMIAST SYSTEMOWEGO CONFIRM) -->
+  <!-- Potwierdzanie) -->
   <div id="confirmModal" class="confirm-overlay" style="display: none;" role="dialog" aria-modal="true">
     <div class="confirm-box">
       <h3 id="confirmTitle">Potwierdź działanie</h3>
@@ -988,7 +987,13 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/yarns.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/app.js"></script>
 </body>
 
 </html>

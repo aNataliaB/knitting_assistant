@@ -9,13 +9,11 @@ DB_PATH = os.path.join(BASE_DIR, "database.db")
 ALLOWED_PROJECT_STATUSES = {"in_progress", "paused", "completed"}
 ALLOWED_YARN_STATUSES = {"in_stash", "in_use", "used_up"}
 
-
 def get_db_connection():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn
-
 
 def login_required(f):
     @wraps(f)
@@ -24,7 +22,6 @@ def login_required(f):
             return jsonify({"error": "Wymagane zalogowanie."}), 401
         return f(*args, **kwargs)
     return decorated_function
-
 
 def ensure_schema_columns(conn):
     project_cols = {
@@ -69,7 +66,6 @@ def ensure_schema_columns(conn):
     }.items():
         if column not in yarn_cols:
             conn.execute(f"ALTER TABLE yarns ADD COLUMN {column} {definition};")
-
 
 def init_db():
     with get_db_connection() as conn:
