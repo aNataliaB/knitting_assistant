@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.7)  25 NOV 2026 18:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.7)  30 NOV 2026 23:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -50,13 +50,13 @@ Package: iftex 2024/12/12 v1.0g TeX engine tests
 \Gm@dimlist=\toks18
 
 (C:\Program Files\MiKTeX\tex/latex/geometry\geometry.cfg))
-(C:\Program Files\MiKTeX\tex/latex/base\fontenc.sty
-Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
-)
 (C:\Program Files\MiKTeX\tex/latex/base\inputenc.sty
 Package: inputenc 2024/02/08 v1.3d Input encoding file
 \inpenc@prehook=\toks19
 \inpenc@posthook=\toks20
+)
+(C:\Program Files\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
 )
 (C:\Program Files\MiKTeX\tex/generic/babel\babel.sty
 Package: babel 2026/09/09 v26.12 The multilingual framework for LuaLaTeX, pdfLa
@@ -136,58 +136,55 @@ LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
 )
-(C:\Program Files\MiKTeX\tex/latex/base\textcomp.sty
-Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
+(C:\Program Files\MiKTeX\tex/latex/enumitem\enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip51
+\enit@outerparindent=\dimen160
+\enit@toks=\toks21
+\enit@inbox=\box53
+\enit@count@id=\count289
+\enitdp@description=\count290
 )
 (C:\Program Files\MiKTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen160
-\lightrulewidth=\dimen161
-\cmidrulewidth=\dimen162
-\belowrulesep=\dimen163
-\belowbottomsep=\dimen164
-\aboverulesep=\dimen165
-\abovetopsep=\dimen166
-\cmidrulesep=\dimen167
-\cmidrulekern=\dimen168
-\defaultaddspace=\dimen169
-\@cmidla=\count289
-\@cmidlb=\count290
-\@aboverulesep=\dimen170
-\@belowrulesep=\dimen171
-\@thisruleclass=\count291
-\@lastruleclass=\count292
-\@thisrulewidth=\dimen172
+\heavyrulewidth=\dimen161
+\lightrulewidth=\dimen162
+\cmidrulewidth=\dimen163
+\belowrulesep=\dimen164
+\belowbottomsep=\dimen165
+\aboverulesep=\dimen166
+\abovetopsep=\dimen167
+\cmidrulesep=\dimen168
+\cmidrulekern=\dimen169
+\defaultaddspace=\dimen170
+\@cmidla=\count291
+\@cmidlb=\count292
+\@aboverulesep=\dimen171
+\@belowrulesep=\dimen172
+\@thisruleclass=\count293
+\@lastruleclass=\count294
+\@thisrulewidth=\dimen173
 )
 (C:\Program Files\MiKTeX\tex/latex/tools\tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 
 (C:\Program Files\MiKTeX\tex/latex/tools\array.sty
 Package: array 2026/02/24 v2.7b Tabular extension package (FMi)
-\col@sep=\dimen173
-\ar@mcellbox=\box53
-\extrarowheight=\dimen174
-\NC@list=\toks21
-\extratabsurround=\skip51
-\backup@length=\skip52
-\ar@cellbox=\box54
+\col@sep=\dimen174
+\ar@mcellbox=\box54
+\extrarowheight=\dimen175
+\NC@list=\toks22
+\extratabsurround=\skip52
+\backup@length=\skip53
+\ar@cellbox=\box55
 )
-\TX@col@width=\dimen175
-\TX@old@table=\dimen176
-\TX@old@col=\dimen177
-\TX@target=\dimen178
-\TX@delta=\dimen179
-\TX@cols=\count293
-\TX@ftn=\toks22
-)
-(C:\Program Files\MiKTeX\tex/latex/enumitem\enumitem.sty
-Package: enumitem 2025/02/06 v3.11 Customized lists
-\labelindent=\skip53
-\enit@outerparindent=\dimen180
-\enit@toks=\toks23
-\enit@inbox=\box55
-\enit@count@id=\count294
-\enitdp@description=\count295
+\TX@col@width=\dimen176
+\TX@old@table=\dimen177
+\TX@old@col=\dimen178
+\TX@target=\dimen179
+\TX@delta=\dimen180
+\TX@cols=\count295
+\TX@ftn=\toks23
 )
 (C:\Program Files\MiKTeX\tex/latex/xcolor\xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
@@ -336,12 +333,8 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip54
 )
-   defining Unicode char U+2212 (decimal 8722)
-   defining Unicode char U+2194 (decimal 8596)
-   defining Unicode char U+201E (decimal 8222)
-   defining Unicode char U+201D (decimal 8221)
-Package hyperref Info: Option `colorlinks' set `true' on input line 29.
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 36
+Package hyperref Info: Option `colorlinks' set `true' on input line 23.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 29
 .
 
 (C:\Program Files\MiKTeX\tex/latex/lm\t1lmr.fd
@@ -357,24 +350,24 @@ Package babel Info: 'polish' activates 'polish' shorthands.
 )
 \openout1 = `knitting_assistant.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -384,15 +377,15 @@ LaTeX Font Info:    ... okay on input line 36.
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: 
-* h-part:(L,W,R)=(65.44142pt, 466.62503pt, 65.44142pt)
-* v-part:(T,H,B)=(65.44142pt, 714.164pt, 65.44142pt)
+* h-part:(L,W,R)=(71.13188pt, 455.24411pt, 71.13188pt)
+* v-part:(T,H,B)=(71.13188pt, 702.78308pt, 71.13188pt)
 * \paperwidth=597.50787pt
 * \paperheight=845.04684pt
-* \textwidth=466.62503pt
-* \textheight=714.164pt
-* \oddsidemargin=-6.82857pt
-* \evensidemargin=-6.82857pt
-* \topmargin=-43.82857pt
+* \textwidth=455.24411pt
+* \textheight=702.78308pt
+* \oddsidemargin=-1.1381pt
+* \evensidemargin=-1.1381pt
+* \topmargin=-38.1381pt
 * \headheight=12.0pt
 * \headsep=25.0pt
 * \topskip=11.0pt
@@ -424,43 +417,43 @@ LaTeX Font Info:    ... okay on input line 36.
 \makeMPintoPDFobject=\count314
 \everyMPtoPDFconversion=\toks25
 )
-Package hyperref Info: Link coloring ON on input line 36.
+Package hyperref Info: Link coloring ON on input line 29.
  (knitting_assistant.out) (knitting_assistant.out)
 \@outlinefile=\write3
 \openout3 = `knitting_assistant.out'.
 
 Package babel Info: Main language set to 'polish'.
  (knitting_assistant.toc
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 3
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 4
 .
 
 (C:\Program Files\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 3
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 4
 .
 
 (C:\Program Files\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-3.
+4.
 
 (C:\Program Files\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-3.
+4.
 
 (C:\Program Files\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 3.
+(Font)              <10.95> on input line 4.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 3.
+(Font)              <8> on input line 4.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 3.
+(Font)              <6> on input line 4.
 )
 \tf@toc=\write4
 \openout4 = `knitting_assistant.toc'.
@@ -470,63 +463,41 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 {C:/Users/48730/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Program Fi
 les/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 4
-7.
+2.
  (C:\Program Files\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-Overfull \hbox (29.4398pt too wide) in paragraph at lines 57--58
-\T1/lmr/m/n/10.95 Aplikacja udo-st¦p-nia re-je-stra-cj¦ oraz lo-go-wa-nie opart
-e na se-sji (\T1/lmtt/m/n/10.95 /api/auth/login\T1/lmr/m/n/10.95 , \T1/lmtt/m/n
-/10.95 /api/auth/register\T1/lmr/m/n/10.95 ,
+) [2] [3{C:/Program Files/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Program F
+iles/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}]
+Overfull \hbox (4.07246pt too wide) in paragraph at lines 104--105
+[]\T1/lmr/bx/n/10.95 Dane pod-sta-wowe\T1/lmr/m/n/10.95 : na-zw¦ pro-jektu (pol
+e wy-ma-gane), ka-te-go-ri¦ (swe-ter, kar-di-gan, czapka,
  []
 
-
-Overfull \hbox (33.9521pt too wide) in paragraph at lines 57--58
-\T1/lmtt/m/n/10.95 /api/auth/me\T1/lmr/m/n/10.95 ). W za-kªadce \T1/lmr/bx/n/10
-.95 Usta-wie-nia \T1/lmr/m/n/10.95 u»yt-kow-nik mo»e zmie-ni¢ ha-sªo (\T1/lmtt/
-m/n/10.95 /api/auth/change-password\T1/lmr/m/n/10.95 )
- []
-
-[2] [3{C:/Program Files/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}] [4]
-Underfull \hbox (badness 10000) in paragraph at lines 153--153
-[]|\T1/lmr/m/n/10.95 Zarz¡dzanie do-dat-ko-wymi mini-
- []
-
-
-Underfull \hbox (badness 4242) in paragraph at lines 153--153
-[]|\T1/lmr/m/n/10.95 Odczyt i do-pi-sy-wa-nie wpi-sów w
- []
-
-
-Underfull \hbox (badness 1810) in paragraph at lines 153--153
-[]|\T1/lmr/m/n/10.95 Eksport i im-port ko-pii za-pa-so-wej
- []
-
-[5] (knitting_assistant.aux)
+[4] [5] [6] (knitting_assistant.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `knitting_assistant.out' has not changed.
-(rerunfilecheck)             Checksum: 86C40DE56C37B6F7A953AC2FAC160B1F;2838.
+(rerunfilecheck)             Checksum: 622C4502CE23FDC55394B9ADDD441AEF;4775.
  ) 
 Here is how much of TeX's memory you used:
- 11383 strings out of 467392
- 183089 string characters out of 5415748
- 629354 words of memory out of 5000000
- 40577 multiletter control sequences out of 15000+600000
+ 11375 strings out of 467392
+ 182647 string characters out of 5415748
+ 630453 words of memory out of 5000000
+ 40554 multiletter control sequences out of 15000+600000
  669153 words of font info for 62 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,9n,79p,534b,736s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,5n,79p,523b,578s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Program Files/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Program Files/M
 iKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Program Files/MiKTeX/fonts/type1/pub
 lic/lm/lmr10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/P
 rogram Files/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Program Files/MiKTeX/f
 onts/type1/public/lm/lmsy10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/
 lmtt10.pfb>
-Output written on knitting_assistant.pdf (5 pages, 211801 bytes).
+Output written on knitting_assistant.pdf (6 pages, 213653 bytes).
 PDF statistics:
- 133 PDF objects out of 1000 (max. 8388607)
- 25 named destinations out of 1000 (max. 500000)
- 89 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 197 PDF objects out of 1000 (max. 8388607)
+ 42 named destinations out of 1000 (max. 500000)
+ 161 words of extra memory for PDF output out of 10000 (max. 10000000)
 
