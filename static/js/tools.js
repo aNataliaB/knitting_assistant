@@ -353,3 +353,75 @@ async function appendStripesToNotes() {
   if (quickNotes) quickNotes.value = updated.notes;
   showToast("Schemat pasków dopisano do notatek projektu.", "success");
 }
+
+function calculateRaglanSplit() {
+  const totalStitches = parseInt(document.getElementById("raglanTotalStitches")?.value, 10);
+  const raglanLineStitches = Math.max(0, parseInt(document.getElementById("raglanLineStitches")?.value, 10) || 2);
+  const backBias = Math.max(0, parseInt(document.getElementById("raglanBackBias")?.value, 10) || 0);
+  const resultBox = document.getElementById("raglanResult");
+  if (!resultBox) return;
+
+  const linesTotal = raglanLineStitches * 4;
+  if (!totalStitches || totalStitches <= linesTotal + 4) {
+    showToast("Podaj większą liczbę oczek początkowych niż suma 4 linii raglanowych.", "warning");
+    return;
+  }
+
+  const bodyAndSleeves = totalStitches - linesTotal;
+  const sleeveStitches = Math.floor(bodyAndSleeves / 4);
+  const remainder = bodyAndSleeves - sleeveStitches * 4;
+
+  const extraBack = Math.min(remainder, backBias);
+  const backStitches = sleeveStitches + extraBack;
+  const frontStitches = Math.max(1, bodyAndSleeves - sleeveStitches * 2 - backStitches);
+
+  resultBox.innerHTML = `
+    <p><strong>Szacowany podział (4 linie po ${raglanLineStitches} o.):</strong></p>
+    <p>Tył: <strong>${backStitches} o.</strong> · Przód: <strong>${frontStitches} o.</strong> · Każdy rękaw: <strong>${sleeveStitches} o.</strong></p>
+    <p><small>Zawsze dopasuj podział do własnego wykrójnika/dekoltu i rzędów skróconych.</small></p>
+  `;
+  resultBox.style.display = "block";
+}
+
+function calculateGermanShortRows() {
+  const totalStitches = parseInt(document.getElementById("gsrTotalStitches")?.value, 10);
+  const turnCount = parseInt(document.getElementById("gsrTurnsCount")?.value, 10);
+  const stepStitches = parseInt(document.getElementById("gsrStepStitches")?.value, 10);
+  const resultBox = document.getElementById("gsrResult");
+  if (!resultBox) return;
+
+  if (!totalStitches || !turnCount || !stepStitches || totalStitches < 6 || turnCount < 1 || stepStitches < 1) {
+    showToast("Podaj poprawne wartości dla rzędów skróconych (GSR).", "warning");
+    return;
+  }
+
+  const maxTurns = Math.floor((totalStitches - 2) / (stepStitches * 2));
+  if (turnCount > maxTurns) {
+    showToast(`Dla ${totalStitches} o. i kroku ${stepStitches} o. bezpiecznie zmieścisz maksymalnie ${Math.max(1, maxTurns)} zawrotów na stronę.`, "warning");
+    return;
+  }
+
+  const center = Math.floor(totalStitches / 2);
+  const firstTurnOffset = turnCount * stepStitches;
+  const startPoint = Math.max(2, center - firstTurnOffset);
+
+  resultBox.innerHTML = `
+    <p><strong>Plan zawrotów GSR (${turnCount} zawrotów na stronę, krok co ${stepStitches} o.):</strong></p>
+    <p>Pierwszy zawrót okolice <strong>${startPoint}. oczka</strong>, następnie co <strong>${stepStitches} o.</strong> w stronę środka (${center}. o.).</p>
+    <p><small>Pamiętaj o przerobieniu „podwójnego oczka” (DS) razem w rzędach roboczych.</small></p>
+  `;
+  resultBox.style.display = "block";
+}
+
+async function copyStripesSummaryToClipboard() {
+  if (!lastStripesSummary) {
+    showToast("Najpierw wygeneruj układ pasków.", "warning");
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(lastStripesSummary);
+    showToast("Skopiowano układ pasków do schowka.", "success");
+  } catch {
+    showToast("Nie udało się skopiować automatycznie — zaznacz tekst ręcznie.", "info");
+  }
+}

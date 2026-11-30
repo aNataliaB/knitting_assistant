@@ -510,9 +510,29 @@ async function changeProjectStatus() {
   const status = document.getElementById("projectStatusSelect").value;
   const statusInput = document.getElementById("projectStatusInput");
   if (statusInput) statusInput.value = status;
+
   try {
-    await patchProject(project.id, { status });
+    const updated = await patchProject(project.id, { status });
     showToast(`Status zmieniony na: ${PROJECT_STATUS_LABELS[status] || status}`, "success", 2200);
+
+    if (status === "completed" && updated.yarn_id && Number(updated.yarn_skeins_used) > 0) {
+      const yarn = yarns.find(y => y.id === updated.yarn_id);
+      const yarnName = yarn ? yarn.name : "przypisanej włóczki";
+      const ok = await showConfirm(
+        `Projekt oznaczono jako ukończony. Czy odjąć ${updated.yarn_skeins_used} mot. włóczki „${yarnName}” z zapasu?`,
+        { title: "Zużycie włóczki", confirmText: "Odejmij motki" }
+      );
+      if (ok && yarn) {
+        const nextSkeins = Math.max(0, Math.round(((Number(yarn.skeins) || 0) - Number(updated.yarn_skeins_used)) * 100) / 100);
+        await apiRequest(`/api/yarns/${yarn.id}`, {
+          method: "PATCH",
+          body: JSON.stringify({ skeins: nextSkeins })
+        });
+        await loadYarnsFromServer();
+        updateCounterYarnAlert(updated);
+        showToast(`Zaktualizowano zapas „${yarnName}” (${nextSkeins} mot.).`, "info");
+      }
+    }
   } catch (err) {
     showToast(err.message, "error");
   }
@@ -1087,4 +1107,21 @@ async function saveProgressNote() {
   } catch (e) {
     showToast(e.message, "error");
   }
+}
+
+function getRowSideLabel(rows) {
+  const r = Number(rows) || 0;
+  if (r <= 0) return "Start (przed rzędem 1)";
+  // Rzędy nieparzyste (1, 3, 5...) = prawa strona (RS), parzyste = lewa strona (WS)
+  return r % 2 === 1 ? "Prawa strona (RS)" : "Lewa strona (WS)";
+}
+
+function updateRowSideBadge(project) {
+  const badge = document.getElementById("rowSideBadge");
+  if (!badge || !project) return;
+  const label = getRowSideLabel(project.rows);
+  badge.textContent = label;
+  badge.dataset.side = (Number(project.rows) || 0) === 0
+    ? "start"
+    : ((Number(project.rows) % 2 === 1) ? "rs" : "ws");
 }

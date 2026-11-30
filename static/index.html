@@ -26,7 +26,7 @@
       <p class="subtitle">Twój cyfrowy licznik rzędów, kalkulator i magazyn włóczek</p>
     </header>
 
-    <!-- WIDOK LOGOWANIA / REJESTRACJI -->
+    <!-- Widok logowania/rejestracji -->
     <section id="authSection" class="card">
       <div class="auth-switch">
         <button type="button" id="tabLogin" class="auth-tab active" onclick="switchAuthMode('login')">Logowanie</button>
@@ -254,6 +254,7 @@
             </div>
 
             <div class="counter-box"><span class="counter-label">Aktualny rząd (główny)</span>
+              <span id="rowSideBadge" class="badge" data-side="start">Start (przed rzędem 1)</span>
               <div class="counter-display" id="rowCount">0</div>
               <div class="counter-controls"><button type="button" onclick="changeRow(-1)"
                   class="btn-counter minus">−</button><button type="button" onclick="changeRow(1)"
@@ -268,7 +269,7 @@
               <button type="button" onclick="resetRow()" class="btn-link">Zeruj licznik rzędów</button>
             </div>
 
-            <!-- Szybki podgląd notatek i wzoru bezpośrednio w Pracowni -->
+            <!-- Szybki podgląd notatek i wzoru -->
             <details class="extended-panel quick-notes-panel" id="counterQuickNotesPanel">
               <summary class="quick-notes-summary">
                 <span>📝 Notatki i wzór aktywnego projektu</span>
@@ -287,7 +288,7 @@
               </div>
             </details>
 
-            <!-- Dodatkowy licznik pomocniczy (szybki) -->
+            <!-- Dodatkowy licznik pomocniczy -->
             <div class="sub-counter-box">
               <span>Licznik pomocniczy (sekcja / rękaw): <strong id="secondaryRowCount">0</strong></span>
               <div>
@@ -310,7 +311,7 @@
                   class="btn-small">0</button></div>
             </div>
 
-            <!-- Wiele mini-liczników w projekcie -->
+            <!-- Wiele liczników w projekcie -->
             <div class="extended-panel focus-hide">
               <h3>🔢 Dodatkowe mini-liczniki projektu</h3>
               <div class="inline-form">
@@ -380,7 +381,7 @@
         </details>
       </main>
 
-      <!-- Narzędzia dziewiarskie -->
+      <!-- Narzędzia -->
       <main id="tools" class="tab-content">
         <!-- 1. Kalkulator próbki -->
         <details class="card collapsible-card" open>
@@ -539,6 +540,58 @@
           </div>
         </details>
 
+        <details class="card collapsible-card" open>
+          <summary class="section-summary">
+            <span>6. Podział Raglanu (4 linie)</span>
+            <span class="chevron">▾</span>
+          </summary>
+          <div class="section-body">
+            <div class="calc-grid">
+              <div>
+                <label for="raglanTotalStitches">Liczba oczek początkowych:</label>
+                <input type="number" id="raglanTotalStitches" placeholder="np. 88">
+              </div>
+              <div>
+                <label for="raglanLineStitches">Oczka na 1 linię raglanową:</label>
+                <input type="number" id="raglanLineStitches" value="2" min="0">
+              </div>
+              <div class="full-span">
+                <label for="raglanBackBias">Dodatkowe oczka na tył (z reszty):</label>
+                <input type="number" id="raglanBackBias" value="2" min="0">
+              </div>
+            </div>
+            <button type="button" onclick="calculateRaglanSplit()" class="btn-primary full-width">Oblicz podział
+              raglanu</button>
+            <div id="raglanResult" class="result-box" style="display: none;"></div>
+          </div>
+        </details>
+
+        <details class="card collapsible-card" open>
+          <summary class="section-summary">
+            <span>7. Niemieckie Rzędy Skrócone (German Short Rows)</span>
+            <span class="chevron">▾</span>
+          </summary>
+          <div class="section-body">
+            <div class="calc-grid">
+              <div>
+                <label for="gsrTotalStitches">Liczba oczek w sekcji:</label>
+                <input type="number" id="gsrTotalStitches" placeholder="np. 64">
+              </div>
+              <div>
+                <label for="gsrTurnsCount">Liczba zawrotów na stronę:</label>
+                <input type="number" id="gsrTurnsCount" value="4" min="1">
+              </div>
+              <div class="full-span">
+                <label for="gsrStepStitches">Krok co ile oczek zawrót:</label>
+                <input type="number" id="gsrStepStitches" value="3" min="1">
+              </div>
+            </div>
+            <button type="button" onclick="calculateGermanShortRows()" class="btn-primary full-width">Wyznacz plan
+              GSR</button>
+            <div id="gsrResult" class="result-box" style="display: none;"></div>
+          </div>
+        </details>
+
         <!-- 5. Generator pasków -->
         <details class="card collapsible-card" open>
           <summary class="section-summary">
@@ -596,6 +649,9 @@
               <p id="stripeSummaryText" style="margin-top:10px;"></p>
               <button type="button" onclick="appendStripesToNotes()" class="btn-outline-action">
                 + Zapisz schemat pasków w notatkach projektu
+              </button>
+              <button type="button" onclick="copyStripesSummaryToClipboard()" class="btn-small">
+                📋 Kopiuj układ pasków
               </button>
             </div>
           </div>
@@ -756,7 +812,7 @@
           </div>
         </details>
 
-        <!-- ROZMIARY DRUTÓW I SZYDEŁEK W OSTATNIEJ SEKCJI NA DOLE -->
+        <!-- Rozmiary drutów i szydełek -->
         <details class="card collapsible-card" open>
           <summary class="section-summary">
             <span>Rozmiary Drutów i Szydełek (mm / US / UK)</span>
@@ -928,6 +984,8 @@
           </summary>
           <div class="section-body">
             <p class="info-text">Zalogowano jako: <strong id="settingsUsername"></strong></p>
+            <div><button type="button" class="btn-small" onclick="forceAppRefresh()">🔄 Wymuś odświeżenie
+                aplikacji</button></div>
             <label class="checkbox-inline" style="margin-bottom: 10px;">
               <input type="checkbox" id="backupIncludePhotos" checked>
               Dołącz zdjęcia i schematy do eksportu JSON

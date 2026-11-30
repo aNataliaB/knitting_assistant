@@ -106,15 +106,26 @@ async function startKnittingTimer() {
 
 async function pauseKnittingTimer() {
   if (!activeProjectId || !timerRunning) return;
+  const sessionElapsed = timerSeconds;
   try {
-    const d = await apiRequest("/api/timer", { method: "POST", body: JSON.stringify({ action: "pause", project_id: activeProjectId }) });
+    const d = await apiRequest("/api/timer", {
+      method: "POST",
+      body: JSON.stringify({ action: "pause", project_id: activeProjectId })
+    });
     timerSeconds = d.seconds || 0;
     timerRunning = false;
     drawTimer();
-    if (timerTick) clearInterval(timerTick);
-    timerTick = null;
-    document.getElementById("timerStatus").textContent = "Sesja tego projektu została zapisana.";
+    if (timerTick) {
+      clearInterval(timerTick);
+      timerTick = null;
+    }
+    const statusEl = document.getElementById("timerStatus");
+    if (statusEl) {
+      statusEl.textContent = `Sesja zapisana (${formatDuration(sessionElapsed)}). Możesz dopisać notatkę w dzienniku poniżej.`;
+    }
+    showToast(`Zapisano sesję dziergania: ${formatDuration(sessionElapsed)}`, "success");
     loadStats();
+    loadProjectHistory();
   } catch (e) {
     showToast(e.message, "error");
   }

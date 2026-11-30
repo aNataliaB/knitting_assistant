@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 let currentUser = null;
 let authMode = "login";
 
@@ -172,6 +171,3 @@ async function showAuthenticatedApp() {
   await loadProjectsFromServer();
   await Promise.all([loadStats(), loadReminders()]);
 }
-=======
-
->>>>>>> a31382a8f278d1c4d40e6945c03d32c516360e42
